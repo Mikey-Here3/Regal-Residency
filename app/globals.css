@@ -1,26 +1,76 @@
-@import "tailwindcss";
+/* app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-luxury-dark antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .glass-effect {
+    @apply bg-white/90 backdrop-blur-md border border-white/20;
+  }
+  .gold-gradient {
+    @apply bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600;
+  }
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-1;
+  }
 }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-gold-50;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gold-400 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gold-500;
+}
+
+/* Fallback CSS animations (in case GSAP loads late) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.room-card,
+.feature-card,
+.gallery-item,
+.review-card {
+  animation: fadeInUp 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.room-card:nth-child(1) { animation-delay: 0s; opacity: 1; }
+.room-card:nth-child(2) { animation-delay: 0.15s; opacity: 1; }
+.room-card:nth-child(3) { animation-delay: 0.3s; opacity: 1; }
+
+.feature-card:nth-child(1) { animation-delay: 0s; opacity: 1; }
+.feature-card:nth-child(2) { animation-delay: 0.1s; opacity: 1; }
+.feature-card:nth-child(3) { animation-delay: 0.2s; opacity: 1; }
+.feature-card:nth-child(4) { animation-delay: 0.3s; opacity: 1; }
+.feature-card:nth-child(5) { animation-delay: 0.4s; opacity: 1; }
+.feature-card:nth-child(6) { animation-delay: 0.5s; opacity: 1; }
